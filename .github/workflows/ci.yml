@@ -18,7 +18,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
           cache-dependency-path: pyproject.toml
-      - run: pip install -e ".[dev]"
+      - run: pip install -e ".[dev,notebooks]"
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest --cov=m3miac --cov-report=term
