@@ -1,0 +1,59 @@
+{
+  "label_source": "model:unet",
+  "n_sites": 453,
+  "n_volumes": 285,
+  "d_root_mm": {
+    "n": 453.0,
+    "median": 1.03923,
+    "q1": 0.212132,
+    "q3": 2.73313,
+    "median_ci_low": 0.734847,
+    "median_ci_high": 1.30767,
+    "min": 0.0,
+    "max": 15.3528
+  },
+  "prevalence_0.3mm": {
+    "prevalence": 0.32450331125827814,
+    "ci_low": 0.27459296085538976,
+    "ci_high": 0.37473447712418295
+  },
+  "prevalence_2mm": {
+    "prevalence": 0.6534216335540839,
+    "ci_low": 0.6048565121412803,
+    "ci_high": 0.7022299578059071
+  },
+  "fold_change_0.3_to_2mm": 2.0136054421768708,
+  "course_share": {
+    "inferior": 0.49448123620309054,
+    "buccal": 0.434878587196468,
+    "lingual": 0.052980132450331126,
+    "interradicular": 0.017660044150110375
+  },
+  "course_vector_undefined": 0.16997792494481237,
+  "icc_between_sides": 0.4923458093476284,
+  "side_difference": {
+    "n_pairs": 168,
+    "mean_difference": -0.17567386309523808,
+    "median_difference": 0.0,
+    "p_value": 0.26654669066186765
+  },
+  "course_effect_on_distance": {
+    "n": 453,
+    "df": 3,
+    "chi2": 268.44337087764245,
+    "p_value": 6.702517343475663e-58
+  },
+  "set_effect_on_distance": {
+    "n": 453,
+    "df": 2,
+    "chi2": 1.7208629610236468,
+    "p_value": 0.422979535511413
+  },
+  "expected_half_width_at_p50": 0.05230096281335416,
+  "root_is_nearest_part": 0.9690949227373068,
+  "one_voxel_swing_points_0mm": 32.450331125827816,
+  "one_voxel_swing_points_0.3mm": 24.061810154525386,
+  "one_voxel_swing_points_0.5mm": 15.673289183222956,
+  "one_voxel_swing_points_1mm": 8.830022075055183,
+  "one_voxel_swing_points_2mm": 6.181015452538641
+}

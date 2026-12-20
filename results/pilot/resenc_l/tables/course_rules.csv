@@ -1,0 +1,13 @@
+rule,half_angle_deg,inferior,buccal,lingual,interradicular,undefined
+nearest patch to canal centre (primary),30,0.251641,0.61488,0.12035,0.0131291,0
+nearest patch to canal centre (primary),45,0.490153,0.424508,0.0722101,0.0131291,0
+nearest patch to canal centre (primary),60,0.719912,0.225383,0.0415755,0.0131291,0
+closest-approach vector (concept note),30,0.142232,0.573304,0.0306346,0.0131291,0.2407
+closest-approach vector (concept note),45,0.365427,0.363239,0.0175055,0.0131291,0.2407
+closest-approach vector (concept note),60,0.522976,0.212254,0.0109409,0.0131291,0.2407
+root section centroid to canal centre,30,0.407002,0.560175,0.0196937,0.0131291,0
+root section centroid to canal centre,45,0.792123,0.185996,0.00875274,0.0131291,0
+root section centroid to canal centre,60,0.949672,0.0371991,0,0.0131291,0
+"nearest patch, measured from the tooth axis",30,0.271335,0.350109,0.19256,0.0131291,0.172867
+"nearest patch, measured from the tooth axis",45,0.424508,0.231947,0.157549,0.0131291,0.172867
+"nearest patch, measured from the tooth axis",60,0.579869,0.100656,0.133479,0.0131291,0.172867

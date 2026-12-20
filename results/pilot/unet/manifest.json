@@ -1,0 +1,106 @@
+{
+  "created_utc": "2026-12-20T21:41:11+00:00",
+  "git_commit": "cabac13680a2c96175ad6de2f74b35d7b030196f",
+  "python": "3.12.10",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-image": "0.26.0",
+    "nibabel": "5.5.0",
+    "pandas": "3.1.2"
+  },
+  "n_label_files": 527,
+  "label_files_sha256": "09cfd45ec69e6ff57a75ec020035cd4e921a14f7c59310f262ffdda45f95d5a6",
+  "failures": {},
+  "rows": {
+    "sites": 638,
+    "shifts": 8148,
+    "noise": 1746,
+    "audit": 527
+  },
+  "wall_seconds": 749.9,
+  "config": {
+    "data": {
+      "labels_dir": "data/external/mic_dkfz/unet",
+      "label_scheme": "mic_dkfz",
+      "source": "model:unet",
+      "output_dir": "results/pilot/unet",
+      "drop_duplicates": true
+    },
+    "roi": {
+      "margin_mm": 12.0
+    },
+    "eligibility": {
+      "min_tooth_mm3": 150.0,
+      "min_canal_mm3": 50.0,
+      "max_secondary_component": 0.05,
+      "hardware_radius_mm": 5.0,
+      "min_root_crown_ratio": 1.0,
+      "max_apical_pulp_mm2": 3.0
+    },
+    "tooth": {
+      "cervix_bounds": [
+        0.25,
+        0.6
+      ],
+      "cervix_fallback": 0.42,
+      "root_min_section_mm2": 1.5,
+      "root_min_length_mm": 1.5
+    },
+    "course": {
+      "slab_half_width_mm": 1.0,
+      "inferior_half_angle_deg": 45.0,
+      "swept_half_angles_deg": [
+        30.0,
+        45.0,
+        60.0
+      ],
+      "hull_length_mm": 1.5
+    },
+    "thresholds": {
+      "start_mm": 0.0,
+      "stop_mm": 2.0,
+      "step_mm": 0.1,
+      "apposition_mm": [
+        0.3,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "conventions_mm": [
+        0.0,
+        0.3,
+        0.5,
+        1.0,
+        2.0
+      ]
+    },
+    "perturb": {
+      "voxels": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "targets": [
+        "canal",
+        "tooth"
+      ],
+      "noise_sd_mm": [
+        0.1,
+        0.2,
+        0.3
+      ],
+      "noise_length_mm": 2.0,
+      "noise_replicates": 40
+    },
+    "stats": {
+      "bootstrap": 2000,
+      "permutations": 5000,
+      "seed": 20261220
+    }
+  }
+}

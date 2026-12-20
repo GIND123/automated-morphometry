@@ -1,0 +1,8 @@
+step,sites,volumes
+labelled,638,387
+excluded: canal_truncated_near_tooth,46,35
+excluded: hardware_at_site,1,1
+excluded: immature_root,62,44
+excluded: root_truncated,5,4
+excluded: tooth_fragment,71,65
+eligible,453,285

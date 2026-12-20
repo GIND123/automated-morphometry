@@ -1,0 +1,4 @@
+a,b,sides_swapped,n_sites,bias_mm,sd_mm,loa_low_mm,loa_high_mm,median_abs_mm,median_abs_ci_low,median_abs_ci_high,p95_abs_mm,within_one_voxel
+resenc_l,resenc_m,False,446,-0.0206416,0.888055,-1.76123,1.71995,0.083245,0.067423,0.09906,0.517826,0.896861
+resenc_l,unet,False,437,-0.0592914,0.625272,-1.28482,1.16624,0.10454,0.088904,0.1214,0.469909,0.894737
+resenc_m,unet,False,438,-0.0460367,0.824922,-1.66288,1.57081,0.095169,0.078062,0.116165,0.616048,0.888128
