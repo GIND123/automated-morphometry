@@ -29,6 +29,8 @@ class LabelScheme:
     hardware: dict[str, int]
     tooth: dict[int, int]  # FDI -> id
     pulp: dict[int, int]  # FDI -> id
+    upper_structures: tuple[int, ...] = (2, 5, 6)  # maxilla and maxillary sinuses
+    pharynx: int = 7
 
     def third_molar(self, side: str) -> int:
         return self.tooth[int(side)]

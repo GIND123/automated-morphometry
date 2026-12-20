@@ -80,6 +80,11 @@ def infer_orientation(volume: LabelVolume, scheme: LabelScheme, stats: Centroids
         superior += [np.mean([u[si] for u in upper]) - np.mean([t[si] for t in lower])] * 3
     for side in ("38", "48"):  # teeth lie superior to the canal at their own antero-posterior level
         superior += _teeth_above_canal(volume, scheme, side, position)
+    jaw = stats.get(scheme.mandible)
+    for label in scheme.upper_structures:  # maxilla and sinuses lie above the mandible
+        above = stats.get(label)
+        if above is not None and jaw is not None:
+            superior.append(above[si] - jaw[si])
 
     anterior: list[float] = []
     for quadrant in (1, 2, 3, 4):
@@ -93,6 +98,9 @@ def infer_orientation(volume: LabelVolume, scheme: LabelScheme, stats: Centroids
             back = [position[quadrant * 10 + p][ap] for p in (7, 8) if quadrant * 10 + p in position]
             if front and back:
                 anterior.append(np.mean(front) - np.mean(back))
+    pharynx = stats.get(scheme.pharynx)
+    if pharynx is not None and position:  # the airway lies behind the dentition, counted twice
+        anterior += [np.mean([p[ap] for p in position.values()]) - pharynx[ap]] * 2
 
     codes = volume.header_codes
     sup_sign, sup_votes = _vote(superior, header_sign=1 if codes[si] == "S" else -1)
@@ -119,7 +127,7 @@ def _teeth_above_canal(
     canal = np.argwhere(volume.data == scheme.canal[side]) * volume.spacing
     votes = []
     quadrant = scheme.quadrant(side)
-    for fdi in (quadrant * 10 + p for p in (5, 6, 7)):
+    for fdi in (quadrant * 10 + p for p in (4, 5, 6, 7, 8)):
         if fdi not in position or len(canal) == 0:
             continue
         near = np.abs(canal[:, volume.axis_ap] - position[fdi][volume.axis_ap]) < 3.0

@@ -133,3 +133,18 @@ def test_truncated_tooth_is_excluded(jaw, tmp_path):
     rows = measure_volume(path, FAST).sites
     assert {r["exclusion"] for r in rows} <= {"root_truncated", "tooth_fragment"}
     assert not any(r["eligible"] for r in rows)
+
+
+def test_orientation_holds_with_only_the_third_molars_left(jaw, tmp_path):
+    """Network masks of near-edentulous jaws keep little but the third molars and the canals."""
+    labels = jaw.labels.copy()
+    keep = (FDI.mandible, *FDI.canal.values(), 38, 48, FDI.pulp[38], FDI.pulp[48])
+    labels[~np.isin(labels, keep)] = 0
+    path = tmp_path / "ToothFairy3P_903.nii.gz"
+    nib.save(nib.Nifti1Image(labels, affine_for("LPS", jaw.spacing)), path)
+    result = measure_volume(path, FAST, perturb=False)
+    assert result.audit["superior_votes_for"] >= 2
+    assert result.audit["superior_votes_against"] == 0
+    for row in result.sites:
+        assert row["course"] == "inferior"
+        assert row["gap_superior_mm"] <= 0
