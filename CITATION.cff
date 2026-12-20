@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or its tables, please cite it together with the ToothFairy3 dataset papers."
+title: "m3miac: open morphometry of the mandibular third molar and the inferior alveolar canal in CBCT label maps"
+type: software
+authors:
+  - alias: GIND123
+version: 0.1.0
+date-released: 2026-12-20
+license: MIT
+repository-code: "https://github.com/GIND123/automated-morphometry"
+references:
+  - type: conference-paper
+    title: "ToothFairy3: Scaling CBCT Maxillofacial Segmentation to 77 Classes with U-Mamba2"
+    doi: 10.1007/978-3-032-38082-1_61
+    year: 2026
+    authors:
+      - family-names: Lumetti
+        given-names: Luca
+      - name: "et al."
+    collection-title: "Lecture Notes in Computer Science"
