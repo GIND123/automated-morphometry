@@ -11,7 +11,7 @@ from scipy.spatial import cKDTree
 
 from .canal import apposition_length, centreline, distance_profile
 from .config import Config
-from .course import classify_course
+from .course import axis_tilt, classify_course
 from .distance import measure_distances, min_distance
 from .eligibility import assess_truncation, exclusion_reason, immature_root
 from .labels import SCHEMES, SIDES, LabelScheme, case_key, case_set, is_removed_duplicate
@@ -91,6 +91,7 @@ def measure_site(site: Site, scheme: LabelScheme, config: Config) -> Row:
         closest.point_a,
         closest.point_b,
         geometry.n_roots,
+        geometry.axis,
         frame,
         config.course,
     )
@@ -131,6 +132,7 @@ def measure_site(site: Site, scheme: LabelScheme, config: Config) -> Row:
         "course_angle_deg": course.angle_deg,
         "course_vector_angle_deg": course.vector_angle_deg,
         "course_section_angle_deg": course.section_angle_deg,
+        "course_tooth_angle_deg": course.tooth_angle_deg,
         "canal_in_hull_mm": course.hull_length_mm,
         "n_roots": geometry.n_roots,
         "furcation_mm": geometry.furcation_mm,
@@ -143,6 +145,7 @@ def measure_site(site: Site, scheme: LabelScheme, config: Config) -> Row:
         "axis_votes_for": geometry.crown_votes[0],
         "axis_votes_against": geometry.crown_votes[1],
         "elongation": geometry.elongation,
+        "root_buccal_tilt_deg": axis_tilt(geometry.axis, frame),
         "angulation_deg": float(
             np.degrees(np.arctan2(crown_direction @ frame.mesial, crown_direction @ frame.superior))
         ),

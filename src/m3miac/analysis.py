@@ -59,6 +59,7 @@ def analyse(config: Config) -> dict[str, Any]:
     estimators = _estimator_table(eligible, config)
     tables = {
         "flow": flow,
+        "eligibility_sensitivity": _eligibility_table(sites, config),
         "prevalence_curve": curve,
         "prevalence_curve_smooth": smooth_curve,
         "conventions": conventions,
@@ -90,6 +91,38 @@ def _flow(sites: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def _eligibility_table(sites: pd.DataFrame, config: Config) -> pd.DataFrame:
+    """The main results under other inclusion rules, to show how much they hang on the exclusions."""
+    measured = sites[sites["d_root_mm"].notna()]
+    flags = measured.filter(like="flag_").astype(bool)
+    primary = measured["eligible"]
+
+    def ignoring(*names: str) -> pd.Series:
+        return ~flags.drop(columns=[f"flag_{n}" for n in names]).any(axis=1)
+
+    rules = {
+        "primary": primary,
+        "immature roots kept": ignoring("immature_root"),
+        "hardware sites kept": ignoring("hardware_at_site"),
+        "certified distances only": primary & measured["distance_certified"].astype(bool),
+        "complete crowns only": primary & ~measured["crown_truncated"].astype(bool),
+        "every measured site": primary | True,
+    }
+    rows = []
+    for rule, keep in rules.items():
+        part = measured[keep]
+        row = {
+            "rule": rule,
+            "sites": len(part),
+            "volumes": part["case"].nunique(),
+            "median_d_root_mm": part["d_root_mm"].median(),
+        }
+        for t in config.thresholds.conventions_mm:
+            row[f"contact_{t:g}mm"] = in_contact(part["d_root_mm"], t).mean()
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
 def _course_table(eligible: pd.DataFrame, boot: ClusterBootstrap, config: Config) -> pd.DataFrame:
     rows = []
     total = len(eligible)
@@ -117,6 +150,7 @@ def _course_rules(eligible: pd.DataFrame, config: Config) -> pd.DataFrame:
         "nearest patch to canal centre (primary)": "course_angle_deg",
         "closest-approach vector (concept note)": "course_vector_angle_deg",
         "root section centroid to canal centre": "course_section_angle_deg",
+        "nearest patch, measured from the tooth axis": "course_tooth_angle_deg",
     }
     inside = eligible["course"] == "interradicular"
     rows = []

@@ -133,7 +133,7 @@ def _compare(args: argparse.Namespace) -> None:
     import pandas as pd
 
     from . import figures
-    from .agreement import distance_agreement, label_agreement, pair_sites
+    from .agreement import distance_agreement, label_agreement, pair_sites, sides_swapped, swap_sides
     from .run import read_table, write_table
     from .stats import ClusterBootstrap
     from .thresholds import threshold_grid
@@ -147,9 +147,12 @@ def _compare(args: argparse.Namespace) -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     rows, flips = [], {}
     for a, b in combinations(sites, 2):
-        pairs = pair_sites(sites[a], sites[b])
+        swapped = sides_swapped(sites[a], sites[b])
+        if swapped:
+            print(f"note: 38 and 48 are exchanged between {a} and {b}; paired by tooth instead")
+        pairs = pair_sites(sites[a], swap_sides(sites[b]) if swapped else sites[b])
         stats = distance_agreement(pairs, boot)
-        rows.append({"a": a, "b": b, **stats})
+        rows.append({"a": a, "b": b, "sides_swapped": swapped, **stats})
         flips[f"{a} vs {b}"] = label_agreement(pairs, grid, boot)
         note = f"n = {len(pairs)} sites eligible in both runs."
         title = f"Root–canal distance: {a} minus {b}"

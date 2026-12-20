@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from m3miac.agreement import sides_swapped, swap_sides
 from m3miac.config import ThresholdConfig, load_config
 from m3miac.eligibility import assess_truncation, exclusion_reason
 from m3miac.labels import DUPLICATE_TWINS, FDI, MIC_DKFZ, case_key, case_set
@@ -151,3 +152,14 @@ def test_smooth_field_has_unit_variance():
 def test_capsule_pair_gap():
     _, _, truth = capsule_pair(0.8, np.random.default_rng(0))
     assert truth == pytest.approx(0.8, abs=1e-6)
+
+
+def test_exchanged_side_names_are_detected_and_undone():
+    rng = np.random.default_rng(5)
+    table = make_pairs(0.0).assign(site_id=lambda t: t["case"] + "_" + t["side"])
+    table["tooth_mm3"] = rng.uniform(400, 1200, len(table))
+    other = table.assign(tooth_mm3=table["tooth_mm3"] * rng.normal(1, 0.02, len(table)))
+    assert not sides_swapped(table, other)
+    renamed = swap_sides(other)
+    assert sides_swapped(table, renamed)
+    pd.testing.assert_frame_equal(swap_sides(renamed), other)

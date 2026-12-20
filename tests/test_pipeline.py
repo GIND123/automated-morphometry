@@ -53,6 +53,8 @@ def test_geometry_of_the_designed_tooth(reference):
         assert site["tooth_length_mm"] == pytest.approx(16, abs=0.6)
         assert site["course"] == "inferior"
         assert abs(site["angulation_deg"]) < 8
+        assert abs(site["root_buccal_tilt_deg"]) < 8
+        assert site["course_tooth_angle_deg"] == pytest.approx(site["course_angle_deg"], abs=8)
         assert site["axis_votes_against"] == 0
         assert site["d_crown_mm"] > site["d_root_mm"] + 3
 

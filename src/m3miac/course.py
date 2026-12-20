@@ -9,6 +9,8 @@ Three operational rules are evaluated, because the class depends on which one is
                      a reader does on one cross-sectional image
 
 All give an angle in the buccolingual plane: 0 = canal directly inferior, +90 = buccal, -90 = lingual.
+"Inferior" is the normal of the occlusal plane. A reader may instead take "below" to mean "beyond
+the apex", along the tooth's own axis; ``tooth_angle_deg`` is the primary angle measured that way.
 """
 
 from __future__ import annotations
@@ -33,6 +35,7 @@ class Course:
     hull_length_mm: float
     vector_angle_deg: float  # NaN when the surfaces touch
     section_angle_deg: float
+    tooth_angle_deg: float  # primary angle from the tooth axis; NaN when the tooth lies flat
 
 
 def classify_course(
@@ -41,6 +44,7 @@ def classify_course(
     closest_tooth: np.ndarray,
     closest_canal: np.ndarray,
     n_roots: int,
+    tooth_axis: np.ndarray,
     frame: LocalFrame,
     config: CourseConfig,
 ) -> Course:
@@ -62,7 +66,19 @@ def classify_course(
         label = "interradicular"
     else:
         label = sector(angle, config.inferior_half_angle_deg)
-    return Course(label, angle, hull_length, vector_angle, _angle(centre - anchor, frame))
+    axis_angle = axis_tilt(tooth_axis, frame)
+    tooth_angle = float((angle - axis_angle + 180) % 360 - 180)
+    return Course(label, angle, hull_length, vector_angle, _angle(centre - anchor, frame), tooth_angle)
+
+
+def axis_tilt(axis: np.ndarray, frame: LocalFrame, min_share: float = 0.5) -> float:
+    """Crown-to-root axis in the buccolingual plane, as a course angle; NaN for a flat-lying tooth.
+
+    Below ``min_share`` (the tooth more than 60 degrees from upright towards mesial or distal) the
+    projection is too short to define a direction.
+    """
+    inplane = np.hypot(axis @ frame.buccal, axis @ frame.superior)
+    return _angle(axis, frame) if inplane >= min_share else float("nan")
 
 
 def sector(angle_deg: float, half_angle_deg: float) -> str:

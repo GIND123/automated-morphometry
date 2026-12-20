@@ -9,6 +9,28 @@ from .stats import ClusterBootstrap, cohen_kappa
 from .thresholds import in_contact
 
 
+def sides_swapped(a: pd.DataFrame, b: pd.DataFrame, min_volumes: int = 10) -> bool:
+    """True when tooth 38 of one run is tooth 48 of the other.
+
+    Release v02 corrected left/right names, so runs on different releases could be paired across the
+    jaw without any error. Tooth volumes of bilateral cases tell the two molars apart.
+    """
+    volume_a, volume_b = (
+        np.log(t.pivot(index="case", columns="side", values="tooth_mm3").dropna()) for t in (a, b)
+    )
+    common = volume_a.index.intersection(volume_b.index)
+    if len(common) < min_volumes:
+        return False
+    x, y = volume_a.loc[common, ["38", "48"]].to_numpy(), volume_b.loc[common, ["38", "48"]].to_numpy()
+    same, crossed = np.abs(x - y).sum(axis=1), np.abs(x - y[:, ::-1]).sum(axis=1)
+    return bool(np.median(crossed) < np.median(same))
+
+
+def swap_sides(table: pd.DataFrame) -> pd.DataFrame:
+    side = table["side"].map({"38": "48", "48": "38"})
+    return table.assign(side=side, site_id=table["case"] + "_" + side)
+
+
 def pair_sites(a: pd.DataFrame, b: pd.DataFrame, column: str = "d_root_mm") -> pd.DataFrame:
     """Sites eligible in both tables, with the two distances as ``d_a`` and ``d_b``."""
     left = a.loc[a["eligible"], ["site_id", "case", column]]

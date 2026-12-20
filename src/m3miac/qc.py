@@ -43,13 +43,13 @@ def contact_sheets(
             draw_site(row, load_site(files[record["case"]], str(record["side"]), config), record)
         figure.text(
             0.5,
-            0.0,
+            0.08 / figure.get_figheight(),
             "light blue crown · blue root · orange canal · greys bone and other labels",
             ha="center",
             fontsize=8,
             color="#666666",
         )
-        figure.tight_layout(rect=(0, 0.012, 1, 1))
+        figure.tight_layout(rect=(0, 0.3 / figure.get_figheight(), 1, 1))
         path = out / f"qc_{start // per_page + 1:02d}.png"
         figure.savefig(path, dpi=110, facecolor="white", metadata={"Software": None})
         plt.close(figure)

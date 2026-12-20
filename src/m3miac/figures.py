@@ -51,7 +51,10 @@ def save(figure: plt.Figure, path: Path) -> None:
 
 
 def _note(figure: plt.Figure, text: str) -> None:
-    figure.text(0.01, -0.02, text, color=SOFT_INK, fontsize=8, va="top")
+    """Footnote a fixed distance below the lowest axes, clear of its tick and axis labels."""
+    height = figure.get_figheight()
+    bottom = min(ax.get_position().y0 for ax in figure.axes) * height
+    figure.text(0.01, (bottom - 0.62) / height, text, color=SOFT_INK, fontsize=8, va="top")
 
 
 def prevalence_figure(
