@@ -1,0 +1,7 @@
+# Primary analysis: the ToothFairy3 v02 reference annotation.
+# Every value not listed here is the default in src/m3miac/config.py and is copied to manifest.json.
+data:
+  labels_dir: data/raw/ToothFairy3/labelsTr
+  label_scheme: fdi
+  source: expert
+  output_dir: results/primary

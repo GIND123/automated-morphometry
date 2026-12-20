@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "m3miac"
+version = "0.1.0"
+description = "Open, deterministic 3-D morphometry of the mandibular third molar and the inferior alveolar canal in CBCT label maps"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "GIND123" }]
+keywords = ["CBCT", "mandibular third molar", "inferior alveolar canal", "morphometry", "reproducibility"]
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "pandas>=2.1",
+  "nibabel>=5.2",
+  "scikit-image>=0.22",
+  "matplotlib>=3.8",
+  "statsmodels>=0.14",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
+notebooks = ["nbformat>=5", "nbclient>=0.10", "ipykernel>=6"]
+
+[project.scripts]
+m3miac = "m3miac.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "NPY", "PD", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "PD010"]  # typographic dashes; DataFrame.pivot is intended
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore:Setting the shape on a NumPy array:DeprecationWarning:skimage"]

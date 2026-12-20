@@ -1,0 +1,20 @@
+# data never enters the repository
+data/raw/
+data/external/
+*.nii
+*.nii.gz
+*.mha
+
+# environments and caches
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+build/
+dist/
+
+# per-replicate and QC outputs that contain image-like renderings of the dataset
+results/**/qc/

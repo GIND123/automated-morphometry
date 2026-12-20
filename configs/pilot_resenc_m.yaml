@@ -1,0 +1,7 @@
+# Pilot on the public held-out nnU-Net predictions of MIC-DKFZ. These are MODEL masks, not the
+# expert annotation: use them to exercise the pipeline, never as the study result.
+data:
+  labels_dir: data/external/mic_dkfz/resenc_m
+  label_scheme: mic_dkfz
+  source: model:resenc_m
+  output_dir: results/pilot/resenc_m
