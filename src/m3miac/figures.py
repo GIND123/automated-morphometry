@@ -125,19 +125,38 @@ def shift_figure(shifts: pd.DataFrame, sites: pd.DataFrame, grid: np.ndarray, no
 
     canal = shifts[(shifts["target"] == "canal") & shifts["site_id"].isin(sites["site_id"])]
     figure, ax = plt.subplots(figsize=(7, 4.2))
+    ends = {}
     for k, color in zip((-2, -1, 0, 1, 2), RAMP, strict=True):
         distance = canal.loc[canal["voxels"] == k, "d_root_mm"].dropna()
         curve = [in_contact(distance, t).mean() for t in grid]
         ax.plot(grid, curve, color=color)
-        name = "as annotated" if k == 0 else f"{k:+d} voxel{'s' if abs(k) > 1 else ''}"
+        ends["as annotated" if k == 0 else f"{k:+d} voxel{'s' if abs(k) > 1 else ''}".replace("-", "−")] = (
+            curve[-1]
+        )
+    for name, (y, label_y) in _spread(ends, gap=0.035).items():
         ax.annotate(
-            name, (grid[-1], curve[-1]), xytext=(6, 0), textcoords="offset points", va="center", fontsize=9
+            name,
+            (grid[-1], y),
+            xytext=(grid[-1] + 0.04, label_y),
+            va="center",
+            fontsize=9,
+            annotation_clip=False,
         )
     _percent(ax)
     ax.set(xlabel="Contact threshold (mm)", ylabel="Sites labelled “contact”", xlim=(0, grid[-1] + 0.01))
     ax.set_title("Moving the canal wall by one voxel moves the whole curve")
     _note(figure, f"Positive: canal dilated; negative: canal eroded (1 voxel = 0.3 mm). {note}")
     save(figure, path)
+
+
+def _spread(ends: dict[str, float], gap: float) -> dict[str, tuple[float, float]]:
+    """Label heights for line ends, pushed apart to at least ``gap`` while staying centred."""
+    names = sorted(ends, key=ends.get)
+    placed = [ends[n] for n in names]
+    for i in range(1, len(placed)):
+        placed[i] = max(placed[i], placed[i - 1] + gap)
+    shift = (np.mean([ends[n] for n in names]) - np.mean(placed)) if placed else 0.0
+    return {n: (ends[n], y + shift) for n, y in zip(names, placed, strict=True)}
 
 
 def course_figure(course: pd.DataFrame, note: str, path: Path) -> None:

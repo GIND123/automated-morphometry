@@ -14,7 +14,9 @@ import numpy as np
 from .labels import LOWER_TEETH, UPPER_TEETH, LabelScheme
 from .volume import LabelVolume
 
-_MIN_VOXELS = 50
+# Labels smaller than this (54 mm³ at 0.3 mm) are fragments: network masks scatter stray specks of
+# tooth, maxilla and sinus labels, and one such speck must not vote on the orientation of a volume.
+_MIN_VOXELS = 2000
 
 
 @dataclass(frozen=True)
