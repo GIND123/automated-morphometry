@@ -109,6 +109,7 @@ def _figures(args: argparse.Namespace) -> None:
     )
     figures.distance_figure(sites["d_root_mm"], note, out / "distance_distribution.png")
     figures.course_figure(read_table(tables / "course.csv"), note, out / "canal_course.png")
+    figures.course_rules_figure(read_table(tables / "course_rules.csv"), note, out / "course_rules.png")
     if (tables / "shifts.csv").exists():
         grid = threshold_grid(config.thresholds)
         figures.shift_figure(read_table(tables / "shifts.csv"), sites, grid, note, out / "uniform_shift.png")

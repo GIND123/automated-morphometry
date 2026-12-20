@@ -67,6 +67,7 @@ def test_figures_and_qc_sheets(run):
         "prevalence_curve",
         "distance_distribution",
         "canal_course",
+        "course_rules",
         "uniform_shift",
     }
     assert (out / "qc" / "qc_01.png").exists()

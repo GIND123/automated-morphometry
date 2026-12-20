@@ -13,7 +13,8 @@ import pandas as pd
 from matplotlib.axes import Axes
 from matplotlib.ticker import PercentFormatter
 
-BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
+BLUE, ORANGE, AQUA, YELLOW = "#257de0", "#f47230", "#00b894", "#f2a600"
+NEUTRAL = "#c2c2c2"
 RAMP = ("#84b9f3", "#519ced", "#257de0", "#1b64be", "#0e3d7e")  # ordered, light to dark
 INK, SOFT_INK, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 
@@ -155,6 +156,70 @@ def course_figure(course: pd.DataFrame, note: str, path: Path) -> None:
     ax.set(xlabel="Share of eligible sites", xlim=(0, min(table["ci_high"].max() * 1.25, 1.15)))
     ax.set_title("Course of the canal relative to the roots")
     _note(figure, f"Whiskers: 95% cluster-bootstrap interval. {note}")
+    save(figure, path)
+
+
+def course_rules_figure(rules: pd.DataFrame, note: str, path: Path, primary_half_angle: float = 45.0) -> None:
+    """Class shares of the same sites under each definition of the course: one 100 % bar per rule."""
+    classes = {
+        "inferior": ("Inferior", BLUE, "white"),
+        "buccal": ("Buccal", ORANGE, INK),
+        "lingual": ("Lingual", AQUA, INK),
+        "interradicular": ("Inter-radicular", YELLOW, INK),
+        "undefined": ("Undefined", NEUTRAL, INK),
+    }
+    primary = rules["rule"].iloc[0]
+    by_rule = rules[np.isclose(rules["half_angle_deg"], primary_half_angle)]
+    by_angle = rules[rules["rule"] == primary]
+    panels = [
+        (
+            "Same sites, four definitions of the course (inferior = within 45° of straight down)",
+            by_rule,
+            "rule",
+        ),
+        ("Primary definition, three widths of the inferior sector", by_angle, "half_angle_deg"),
+    ]
+    heights = [len(by_rule), len(by_angle)]
+    figure, axes = plt.subplots(
+        2, 1, figsize=(8, 0.42 * sum(heights) + 1.9), gridspec_kw={"height_ratios": heights}
+    )
+    for ax, (title, table, key) in zip(axes, panels, strict=True):
+        names = [
+            f"± {v:g}°"
+            if key == "half_angle_deg"
+            else str(v).capitalize().replace(" (primary)", "\n(primary)")
+            for v in table[key]
+        ][::-1]
+        left = np.zeros(len(table))
+        for column, (label, colour, text) in classes.items():
+            share = table[column].to_numpy()[::-1]
+            ax.barh(
+                names,
+                share,
+                left=left,
+                height=0.62,
+                color=colour,
+                edgecolor="white",
+                linewidth=1.4,
+                label=label,
+            )
+            for y, (x0, w) in enumerate(zip(left, share, strict=True)):
+                if w >= 0.07:
+                    ax.text(x0 + w / 2, y, f"{w:.0%}", ha="center", va="center", fontsize=8.5, color=text)
+            left += share
+        ax.set_xlim(0, 1)
+        ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+        ax.grid(False)
+        ax.tick_params(axis="y", length=0, labelsize=8.5)
+        ax.spines[["left", "bottom"]].set_visible(False)
+        ax.set_title(title, fontsize=9.5, fontweight="normal", color=INK)
+    axes[0].legend(ncols=5, loc="lower left", bbox_to_anchor=(0, 1.18), fontsize=8.5, handlelength=1.2)
+    axes[1].set_xlabel("Share of eligible sites")
+    figure.suptitle(
+        "The canal's course depends on how it is defined", x=0.01, ha="left", fontsize=11, fontweight="bold"
+    )
+    figure.tight_layout()
+    _note(figure, f"Undefined: surfaces touch (vector rule) or the tooth lies flat (tooth-axis rule). {note}")
     save(figure, path)
 
 
