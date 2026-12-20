@@ -68,7 +68,7 @@ def run_measurement(
         if not table.empty:
             write_table(table, out / "tables" / f"{name}.csv")
     manifest = _manifest(config, files, failures, tables, time.time() - started)
-    (out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8", newline="\n")
     return tables
 
 

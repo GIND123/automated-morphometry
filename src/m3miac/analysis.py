@@ -77,7 +77,7 @@ def analyse(config: Config) -> dict[str, Any]:
 
     summary = _headline(eligible, curve, tables, config)
     path = Path(config.data.output_dir) / "summary.json"
-    path.write_text(json.dumps(summary, indent=2, default=_plain), encoding="utf-8")
+    path.write_text(json.dumps(summary, indent=2, default=_plain), encoding="utf-8", newline="\n")
     return summary
 
 
